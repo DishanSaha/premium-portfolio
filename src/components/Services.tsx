@@ -69,7 +69,7 @@ export default function Services() {
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
           {services.items.map((service, index) => {
-            const Icon = icons[index] ?? Megaphone;
+            const Icon = icons[index % icons.length];
             const number = String(index + 1).padStart(2, "0");
             const surfaceIndex = index % cardSurfaces.length;
 
@@ -85,13 +85,13 @@ export default function Services() {
                     cardSurfaces[surfaceIndex],
                   )}
                 >
-                  {index === 0 ? (
+                  {surfaceIndex === 0 ? (
                     <span
                       aria-hidden="true"
                       className="absolute inset-x-0 top-0 h-1 bg-coral"
                     />
                   ) : null}
-                  {index === 3 ? (
+                  {surfaceIndex === 3 ? (
                     <span
                       aria-hidden="true"
                       className="absolute inset-y-0 left-0 w-1 bg-teal"

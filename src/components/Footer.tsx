@@ -33,7 +33,7 @@ export default function Footer() {
             <a
               key={link.label}
               href={link.href}
-              className="inline-flex min-h-11 items-center text-[14px] text-white/70 hover:text-white"
+              className="relative inline-flex min-h-11 items-center pb-0.5 text-[14px] text-white/70 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-white after:transition-transform after:duration-200 hover:text-white hover:after:scale-x-100"
             >
               {link.label}
             </a>
@@ -48,9 +48,12 @@ export default function Footer() {
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noopener noreferrer" : undefined}
               download={link.download ? true : undefined}
-              className="inline-flex min-h-11 items-center text-[13px] text-white/70 hover:text-white"
+              className="relative inline-flex min-h-11 items-center pb-0.5 text-[13px] text-white/70 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-white after:transition-transform after:duration-200 hover:text-white hover:after:scale-x-100"
             >
               {link.label}
+              {link.external && (
+                <span className="sr-only"> (opens in a new tab)</span>
+              )}
             </a>
           ))}
         </div>

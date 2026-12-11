@@ -17,8 +17,7 @@ const badgeVariants = cva(
         yellow: "bg-yellow text-navy",
         teal: "bg-teal-soft text-teal-deep",
         outline: "border-line bg-white text-navy",
-        ghost:
-          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
+        ghost: "hover:bg-navy/5 hover:text-navy",
         link: "text-primary underline-offset-4 hover:underline",
       },
     },

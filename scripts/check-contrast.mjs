@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+// Coupled to src/app/globals.css design tokens: the hex pairs below are copies
+// of token values (coral, coral-deep, coral-soft, teal, teal-deep, teal-soft,
+// navy, navy-deep, canvas, muted, line, yellow). Retuning any token in
+// globals.css must update the matching pair here, and vice versa.
 
 const pairs = [
   ["#C93634", "#FFFFFF", 4.5],

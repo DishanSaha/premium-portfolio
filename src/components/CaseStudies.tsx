@@ -82,10 +82,15 @@ function Metric({ value }: { value: string }) {
   return (
     <motion.p
       ref={ref}
-      initial={{ opacity: 0 }}
+      initial={
+        shouldReduceMotion || !parsed ? false : { opacity: 0 }
+      }
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      transition={{
+        duration: shouldReduceMotion || !parsed ? 0 : 0.5,
+        ease: "easeOut",
+      }}
       className="font-display text-[clamp(32px,5vw,40px)] font-bold leading-none text-coral"
     >
       <span className="sr-only">Result: </span>

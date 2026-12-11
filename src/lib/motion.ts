@@ -11,11 +11,6 @@ export const fadeUp = {
   },
 } satisfies Variants;
 
-export const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.5, ease: EASE } },
-} satisfies Variants;
-
 export const staggerParent = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },

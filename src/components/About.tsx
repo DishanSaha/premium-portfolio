@@ -48,7 +48,7 @@ export default function About() {
                 src={about.photo.src}
                 alt={about.photo.alt}
                 fill
-                sizes="(min-width: 1024px) 400px, 100vw"
+                sizes="(min-width: 1024px) 440px, 320px"
                 className="object-cover"
                 onError={() => setImageMissing(true)}
               />
@@ -86,7 +86,7 @@ export default function About() {
           <div className="mt-8">
             <a
               href={about.cvCta.href}
-              download
+              download={about.cvCta.download ? true : undefined}
               className={buttonVariants({
                 variant: "brandOutline",
                 size: "pill",

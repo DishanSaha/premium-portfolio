@@ -33,7 +33,11 @@ export default function HeroVisual() {
       />
       <div
         aria-hidden="true"
-        className="absolute top-10 -right-2 z-0 size-28 bg-[radial-gradient(circle,#009fb7_1.75px,transparent_1.75px)] [background-size:14px_14px] sm:-right-6"
+        className="absolute top-10 -right-2 z-0 size-28 [background-size:14px_14px] sm:-right-6"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, var(--color-teal) 1.75px, transparent 1.75px)",
+        }}
       />
 
       <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px] border-4 border-white bg-coral-soft shadow-[0_24px_60px_-30px_rgba(16,24,40,0.35)]">
@@ -47,7 +51,7 @@ export default function HeroVisual() {
             alt={about.photo.alt}
             fill
             priority
-            sizes="(min-width: 1024px) 420px, 100vw"
+            sizes="(min-width: 1024px) 440px, 320px"
             className="object-cover"
             onError={() => setImageMissing(true)}
           />
