@@ -5,6 +5,7 @@ export default function Tools() {
 
   return (
     <section
+      id="tools"
       aria-labelledby="tools-heading"
       className="border-t border-line bg-canvas"
     >

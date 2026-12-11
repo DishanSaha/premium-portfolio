@@ -109,10 +109,12 @@ export const siteContent = {
       "Paid media, SEO and content strategy for brands that want results they can track.",
   },
   nav: [
+    { label: "Home", href: "#top" },
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Work", href: "#work" },
     { label: "Education", href: "#education" },
+    { label: "Tools", href: "#tools" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
@@ -121,11 +123,11 @@ export const siteContent = {
     highlight: "measurable growth",
     subtext:
       "Paid media, SEO and content strategy for brands that want results they can track. [One line about who you help and where you're based.]",
-    primaryCta: { label: "Let's work together", href: "#contact" },
-    secondaryCta: { label: "See case studies", href: "#work" },
+    primaryCta: { label: "View My Work", href: "#work" },
+    secondaryCta: { label: "Let's Talk", href: "#contact" },
   },
   about: {
-    heading: "About me",
+    heading: "A Little About Me",
     paragraphs: [
       "[Who you are and how you got into digital marketing.]",
       "[What you love about the work and what kind of brands you want to help.]",
@@ -247,7 +249,7 @@ export const siteContent = {
     ],
   },
   contact: {
-    heading: "Have a goal in mind?",
+    heading: "Let's Grow Something Together.",
     text: "Tell me about your brand and I'll reply within [X] days.",
     links: [
       {

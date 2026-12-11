@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-6 focus:left-6 focus:z-50 focus:rounded-lg focus:bg-blue focus:px-4 focus:py-2 focus:text-[15px] focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-6 focus:left-6 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-[15px] focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
