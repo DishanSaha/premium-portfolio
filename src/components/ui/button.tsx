@@ -13,7 +13,14 @@ const buttonVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+          "hover:bg-navy/5 hover:text-navy aria-expanded:bg-navy/5 aria-expanded:text-navy",
+        brand:
+          "bg-coral text-navy transition-colors hover:bg-coral-deep hover:text-white",
+        brandOutline:
+          "border-navy/20 bg-transparent text-navy transition-colors hover:border-teal-deep hover:text-teal-deep",
+        dark: "bg-navy text-white transition-colors hover:bg-navy-deep",
+        darkGhost:
+          "text-white/70 transition-colors hover:bg-white/10 hover:text-white",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
@@ -30,6 +37,8 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        pill: "h-12 gap-2 rounded-full px-6 text-[15px] font-semibold motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 active:translate-y-0",
+        iconPill: "size-11 rounded-full",
       },
     },
     defaultVariants: {
