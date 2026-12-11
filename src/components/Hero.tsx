@@ -2,12 +2,16 @@
 
 import { Fragment } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { siteContent } from "@/data/content";
-
-const ease = "easeOut" as const;
+import { ArrowRight } from "lucide-react";
+import HeroVisual from "@/components/HeroVisual";
+import { buttonVariants } from "@/components/ui/button";
+import { siteContent, type CallToAction } from "@/data/content";
+import { EASE, staggerChild, staggerParent } from "@/lib/motion";
 
 export default function Hero() {
   const { hero } = siteContent;
+  const primaryCta: CallToAction = hero.primaryCta;
+  const secondaryCta: CallToAction = hero.secondaryCta;
   const shouldReduceMotion = useReducedMotion() ?? false;
 
   const highlightIndex = hero.heading
@@ -22,87 +26,141 @@ export default function Hero() {
       ? hero.heading.slice(highlightIndex + hero.highlight.length)
       : "";
 
+  const serviceStrip = siteContent.services.items
+    .slice(0, 3)
+    .map((item) => item.title)
+    .join(" · ");
+
   return (
-    <section id="top" aria-labelledby="hero-heading" className="bg-canvas">
-      <div className="container-page pt-24 pb-28">
-        <motion.p
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease }}
-          className="text-sm font-semibold uppercase tracking-[0.08em] text-blue"
-        >
-          {hero.eyebrow}
-        </motion.p>
-
-        <motion.h1
-          id="hero-heading"
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease, delay: 0.1 }}
-          className="mt-5 max-w-[16ch] font-display text-[clamp(40px,6vw,72px)] font-bold leading-[1.05] tracking-[-0.02em] text-navy"
-        >
-          {before}
-          {highlighted.map((word, index) => (
-            <Fragment key={`${word}-${index}`}>
-              <span className="relative inline-block">
-                <span className="relative z-10">{word}</span>
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-[0.06em] h-[0.22em] origin-left bg-orange"
-                  initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : {
-                          duration: 0.5,
-                          ease,
-                          delay: 0.6 + index * 0.08,
-                        }
-                  }
-                />
-              </span>
-              {index < highlighted.length - 1 ? " " : null}
-            </Fragment>
-          ))}
-          {after}
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease, delay: 0.2 }}
-          className="mt-6 max-w-[56ch] text-[19px] leading-relaxed text-muted"
-        >
-          {hero.subtext}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease, delay: 0.3 }}
-          className="mt-10 flex flex-wrap gap-3"
-        >
-          <motion.a
-            href={hero.primaryCta.href}
-            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={{ duration: 0.2, ease }}
-            className="inline-flex min-h-12 items-center justify-center rounded-lg bg-blue px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-blue-strong sm:px-6"
+    <section
+      id="top"
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden bg-canvas"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 -right-40 size-[26rem] rounded-full border-[2.5rem] border-coral/10"
+      />
+      <motion.div
+        className="container-page grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:gap-16 lg:py-32"
+        variants={staggerParent}
+        initial={shouldReduceMotion ? false : "hidden"}
+        animate="visible"
+      >
+        <motion.div className="lg:col-span-7" variants={staggerParent}>
+          <motion.p
+            variants={staggerChild}
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy"
           >
-            {hero.primaryCta.label}
-          </motion.a>
-          <motion.a
-            href={hero.secondaryCta.href}
-            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={{ duration: 0.2, ease }}
-            className="inline-flex min-h-12 items-center justify-center rounded-lg border border-navy px-5 py-3 text-[15px] font-semibold text-navy transition-colors hover:border-orange hover:bg-white sm:px-6"
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full bg-teal"
+            />
+            {hero.eyebrow}
+          </motion.p>
+
+          <motion.h1
+            id="hero-heading"
+            variants={staggerChild}
+            className="mt-6 max-w-[15ch] font-display text-[clamp(2.75rem,7vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-navy"
           >
-            {hero.secondaryCta.label}
-          </motion.a>
+            {before}
+            {highlighted.map((word, index) => {
+              const isLast = index === highlighted.length - 1;
+              return (
+                <Fragment key={`${word}-${index}`}>
+                  {isLast ? (
+                    <motion.span
+                      variants={staggerChild}
+                      className="relative inline-block"
+                    >
+                      <motion.span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-[0.06em] h-[0.34em] origin-left -rotate-1 bg-yellow"
+                        initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{
+                          duration: shouldReduceMotion ? 0 : 0.5,
+                          delay: shouldReduceMotion ? 0 : 0.55,
+                          ease: EASE,
+                        }}
+                      />
+                      <span className="relative font-accent italic text-navy">
+                        {word}
+                      </span>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      variants={staggerChild}
+                      className="font-accent italic text-coral"
+                    >
+                      {word}
+                    </motion.span>
+                  )}
+                  {index < highlighted.length - 1 ? " " : null}
+                </Fragment>
+              );
+            })}
+            {after}
+          </motion.h1>
+
+          <motion.p
+            variants={staggerChild}
+            className="mt-6 max-w-[56ch] text-[17px] leading-relaxed text-muted sm:text-[19px]"
+          >
+            {hero.subtext}
+          </motion.p>
+
+          <motion.div
+            variants={staggerChild}
+            className="mt-8 flex flex-wrap gap-3"
+          >
+            <a
+              href={primaryCta.href}
+              target={primaryCta.external ? "_blank" : undefined}
+              rel={
+                primaryCta.external ? "noopener noreferrer" : undefined
+              }
+              download={primaryCta.download ? true : undefined}
+              className={buttonVariants({ variant: "brand", size: "pill" })}
+            >
+              {primaryCta.label}
+              <ArrowRight aria-hidden="true" />
+              {primaryCta.external && (
+                <span className="sr-only"> (opens in a new tab)</span>
+              )}
+            </a>
+            <a
+              href={secondaryCta.href}
+              target={secondaryCta.external ? "_blank" : undefined}
+              rel={
+                secondaryCta.external ? "noopener noreferrer" : undefined
+              }
+              download={secondaryCta.download ? true : undefined}
+              className={buttonVariants({
+                variant: "brandOutline",
+                size: "pill",
+              })}
+            >
+              {secondaryCta.label}
+              {secondaryCta.external && (
+                <span className="sr-only"> (opens in a new tab)</span>
+              )}
+            </a>
+          </motion.div>
+
+          <motion.p
+            variants={staggerChild}
+            className="mt-8 text-[13px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            {serviceStrip}
+          </motion.p>
         </motion.div>
-      </div>
+
+        <motion.div className="lg:col-span-5" variants={staggerChild}>
+          <HeroVisual />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
