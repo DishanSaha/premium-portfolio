@@ -102,11 +102,11 @@ export type SiteContent = {
  * Replace the [bracketed] placeholders with your own details before launch.
  */
 export const siteContent = {
-  name: "[YOUR NAME]",
+  name: "Siam Mia",
   seo: {
-    title: "[YOUR NAME] – Digital Marketer",
+    title: "Siam Mia – Digital Marketer",
     description:
-      "Paid media, SEO and content strategy for brands that want results they can track.",
+      "Meta and Google Ads, tracking setup and content strategy for brands that want results they can track.",
   },
   nav: [
     { label: "Home", href: "#top" },
@@ -122,15 +122,15 @@ export const siteContent = {
     heading: "I turn attention into measurable growth.",
     highlight: "measurable growth",
     subtext:
-      "Paid media, SEO and content strategy for brands that want results they can track. [One line about who you help and where you're based.]",
+      "Meta and Google Ads, tracking setup and content strategy for brands that want results they can track. [One line about who you help and where you're based.]",
     primaryCta: { label: "View My Work", href: "#work" },
     secondaryCta: { label: "Let's Talk", href: "#contact" },
   },
   about: {
     heading: "A Little About Me",
     paragraphs: [
-      "[Who you are and how you got into digital marketing.]",
-      "[What you love about the work and what kind of brands you want to help.]",
+      "I'm Siam Mia, a digital marketer focused on paid media and tracking. I run Meta and Google Ads campaigns and set up the measurement — GA4, Google Tag Manager, Meta Pixel and conversion tracking — so performance is clear.",
+      "My work covers campaign setup and optimization, social media marketing, content strategy, and marketing research and planning, supported by browser-side and server-side tracking.",
     ],
     facts: [
       "Based in [City]",
@@ -139,7 +139,7 @@ export const siteContent = {
     ],
     photo: {
       src: "/profile-photo.jpg",
-      alt: "[Your profile photo]",
+      alt: "Portrait of Siam Mia",
     },
     cvCta: { label: "Download CV", href: "/cv.pdf", download: true },
   },
@@ -147,24 +147,24 @@ export const siteContent = {
     heading: "What I do",
     items: [
       {
-        title: "Paid Social & Search",
+        title: "Meta Ads (Facebook & Instagram)",
         description:
-          "Campaigns on Meta, Google and LinkedIn built around clear cost-per-result targets.",
+          "Campaigns on Facebook and Instagram built around clear cost-per-result targets, with Meta Pixel setup and conversion tracking.",
       },
       {
-        title: "SEO & Content",
+        title: "Google Ads (Search, Display, Video & Performance Max)",
         description:
-          "Keyword strategy, on-page fixes and content that ranks and converts.",
+          "Campaign setup and optimization across Search, Display, Video and Performance Max, measured with Google Analytics 4 and Google Tag Manager.",
       },
       {
-        title: "Email & Automation",
+        title: "Social Media & Content Strategy",
         description:
-          "Lifecycle flows that nurture leads and bring customers back.",
+          "Social media marketing, content strategy, campaign setup and optimization concepts, and marketing research and planning.",
       },
       {
-        title: "Analytics & Reporting",
+        title: "Tracking & Analytics Setup",
         description:
-          "Tracking setup and dashboards that show what's actually working.",
+          "GA4 and GTM setup, Meta Pixel, conversion tracking, and browser-side and server-side tracking — reported clearly in Google Data Studio.",
       },
     ],
   },
@@ -172,21 +172,21 @@ export const siteContent = {
     heading: "Selected work",
     items: [
       {
-        label: "[Client] · Paid social",
+        label: "[Client] · Meta Ads",
         title: "[Campaign name]",
         description:
           "[The challenge, what you did, and the outcome in two sentences.]",
         metric: "[+XX% ROAS]",
       },
       {
-        label: "[Client] · SEO",
+        label: "[Client] · Google Ads",
         title: "[Project name]",
         description:
           "[The challenge, what you did, and the outcome in two sentences.]",
         metric: "[+XX% traffic]",
       },
       {
-        label: "[Client] · Email",
+        label: "[Client] · Tracking",
         title: "[Project name]",
         description:
           "[The challenge, what you did, and the outcome in two sentences.]",
@@ -199,13 +199,18 @@ export const siteContent = {
     heading: "Education",
     items: [
       {
-        qualification: "[Degree name]",
-        institution: "[University name]",
-        period: "[Year] – [Year]",
+        qualification: "Bachelor of Arts (B.A)",
+        institution: "National University, Bangladesh",
+        period: "2026",
       },
       {
-        qualification: "[Course or diploma]",
-        institution: "[Institution]",
+        qualification: "Higher Secondary Certificate (HSC)",
+        institution: "Govt Shahid Asad College, Narsingdi",
+        period: "[Year]",
+      },
+      {
+        qualification: "Secondary School Certificate (SSC)",
+        institution: "Satir Para K.K. Institutions School & College",
         period: "[Year]",
       },
     ],
@@ -238,14 +243,15 @@ export const siteContent = {
   tools: {
     heading: "Tools I use",
     items: [
-      "Google Ads",
       "Meta Ads Manager",
-      "GA4",
-      "Google Search Console",
-      "Semrush",
-      "HubSpot",
-      "Mailchimp",
+      "Google Ads",
+      "Google Merchant Center (GMC)",
+      "Google Tag Manager (GTM)",
+      "Google Analytics 4 (GA4)",
+      "Google Data Studio",
       "Canva",
+      "Google Sheets",
+      "Google Docs",
     ],
   },
   contact: {
@@ -254,7 +260,7 @@ export const siteContent = {
     links: [
       {
         label: "Email",
-        href: "mailto:[YOUR-EMAIL]",
+        href: "mailto:siammia885@gmail.com",
         variant: "primary",
       },
       {

@@ -1,10 +1,10 @@
-import { BarChart3, Mail, Megaphone, Search } from "lucide-react";
+import { BarChart3, Megaphone, Search, Share2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import { siteContent } from "@/data/content";
 import { cn } from "@/lib/utils";
 
-const icons = [Megaphone, Search, Mail, BarChart3] as const;
+const icons = [Megaphone, Search, Share2, BarChart3] as const;
 
 const cardSpans = [
   "lg:col-span-7",
