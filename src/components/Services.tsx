@@ -6,6 +6,13 @@ import { cn } from "@/lib/utils";
 
 const icons = [Megaphone, Search, Mail, BarChart3] as const;
 
+const cardSpans = [
+  "lg:col-span-7",
+  "lg:col-span-5",
+  "lg:col-span-5",
+  "lg:col-span-7",
+] as const;
+
 const cardSurfaces = [
   "border border-line bg-white",
   "border border-yellow bg-yellow text-navy",
@@ -70,10 +77,7 @@ export default function Services() {
               <Reveal
                 key={service.title}
                 delay={index * 0.08}
-                className={cn(
-                  "h-full",
-                  index % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5",
-                )}
+                className={cn("h-full", cardSpans[index % cardSpans.length])}
               >
                 <article
                   className={cn(
