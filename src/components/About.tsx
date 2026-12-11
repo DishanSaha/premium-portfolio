@@ -2,13 +2,21 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { Download } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import SectionLabel from "@/components/SectionLabel";
+import { Separator } from "@/components/ui/separator";
+import { buttonVariants } from "@/components/ui/button";
 import { siteContent } from "@/data/content";
+
+const factRuleClasses = [
+  "border-coral-deep",
+  "border-teal-deep",
+  "border-yellow",
+] as const;
 
 export default function About() {
   const { about } = siteContent;
-  const shouldReduceMotion = useReducedMotion() ?? false;
   const [imageMissing, setImageMissing] = useState(false);
 
   return (
@@ -17,71 +25,78 @@ export default function About() {
       aria-labelledby="about-heading"
       className="border-t border-line bg-white"
     >
-      <div className="container-page py-20 sm:py-24">
-        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <Reveal className="relative mx-auto w-full max-w-[360px] md:mx-0">
-            <div
-              aria-hidden="true"
-              className="absolute -right-3 -bottom-3 z-0 h-24 w-24 bg-orange sm:-right-4 sm:-bottom-4"
-            />
-            <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-[16px] border border-line bg-tint">
-              {imageMissing ? (
-                <span className="flex h-full items-center justify-center p-6 text-center text-sm font-medium text-muted">
-                  {about.photo.alt}
-                </span>
-              ) : (
-                <Image
-                  src={about.photo.src}
-                  alt={about.photo.alt}
-                  fill
-                  sizes="(min-width: 1024px) 360px, 100vw"
-                  className="object-cover"
-                  onError={() => setImageMissing(true)}
-                />
-              )}
-            </div>
-          </Reveal>
+      <div className="container-page grid gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-32">
+        <Reveal
+          delay={0}
+          className="relative mx-auto w-full max-w-[400px] lg:col-span-5 lg:mx-0"
+        >
+          <div
+            aria-hidden="true"
+            className="absolute -top-4 -right-3 z-0 size-24 rounded-[16px] bg-yellow sm:-right-4 sm:size-28"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-5 -left-3 z-0 size-24 rounded-full border-[3px] border-coral sm:-left-4 sm:size-28"
+          />
+          <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-coral-soft">
+            {imageMissing ? (
+              <span className="flex h-full items-center justify-center p-6 text-center text-sm font-medium text-muted">
+                {about.photo.alt}
+              </span>
+            ) : (
+              <Image
+                src={about.photo.src}
+                alt={about.photo.alt}
+                fill
+                sizes="(min-width: 1024px) 400px, 100vw"
+                className="object-cover"
+                onError={() => setImageMissing(true)}
+              />
+            )}
+          </div>
+        </Reveal>
 
-          <Reveal delay={0.1}>
-            <h2
-              id="about-heading"
-              className="font-display text-[32px] font-bold leading-tight tracking-[-0.01em] text-navy sm:text-[36px]"
-            >
-              {about.heading}
-            </h2>
-            <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-muted">
-              {about.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+        <Reveal delay={0.1} className="lg:col-span-7">
+          <SectionLabel index="01" label="About" />
+          <h2
+            id="about-heading"
+            className="mt-4 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-tight tracking-[-0.03em] text-navy"
+          >
+            {about.heading}
+          </h2>
+          <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-muted">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
 
-            <ul className="mt-8 grid gap-4 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
-              {about.facts.map((fact) => (
-                <li
-                  key={fact}
-                  className="flex items-start gap-2.5 text-[15px] font-medium leading-snug text-navy"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.4rem] h-2 w-2 shrink-0 bg-orange"
-                  />
-                  {fact}
-                </li>
-              ))}
-            </ul>
+          <Separator className="my-6 bg-line" />
 
-            <motion.a
+          <ul className="grid gap-5 sm:grid-cols-3">
+            {about.facts.map((fact, index) => (
+              <li
+                key={fact}
+                className={`border-t-2 pt-3 text-[15px] font-medium leading-snug text-navy ${factRuleClasses[index % factRuleClasses.length]}`}
+              >
+                {fact}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8">
+            <a
               href={about.cvCta.href}
-              download={about.cvCta.download ? true : undefined}
-              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-blue px-6 py-3 text-[15px] font-semibold text-blue transition-colors hover:bg-blue hover:text-white"
+              download
+              className={buttonVariants({
+                variant: "brandOutline",
+                size: "pill",
+              })}
             >
               {about.cvCta.label}
-            </motion.a>
-          </Reveal>
-        </div>
+              <Download aria-hidden="true" />
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
