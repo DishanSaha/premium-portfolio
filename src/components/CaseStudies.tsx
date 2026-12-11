@@ -7,8 +7,12 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react";
+import CaseVisual from "@/components/CaseVisual";
 import Reveal from "@/components/Reveal";
+import SectionLabel from "@/components/SectionLabel";
+import { Badge } from "@/components/ui/badge";
 import { siteContent } from "@/data/content";
+import { cn } from "@/lib/utils";
 
 type ParsedMetric = {
   prefix: string;
@@ -82,7 +86,7 @@ function Metric({ value }: { value: string }) {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="font-display text-[clamp(32px,5vw,40px)] font-bold leading-none text-orange md:text-right"
+      className="font-display text-[clamp(32px,5vw,40px)] font-bold leading-none text-coral"
     >
       <span className="sr-only">Result: </span>
       {parsed && !shouldReduceMotion && inView ? animatedValue : value}
@@ -92,7 +96,6 @@ function Metric({ value }: { value: string }) {
 
 export default function CaseStudies() {
   const { caseStudies } = siteContent;
-  const shouldReduceMotion = useReducedMotion() ?? false;
 
   return (
     <section
@@ -100,40 +103,67 @@ export default function CaseStudies() {
       aria-labelledby="work-heading"
       className="bg-navy text-white"
     >
-      <div className="container-page py-20 sm:py-24">
+      <div className="container-page py-20 sm:py-24 lg:py-32">
         <Reveal>
+          <SectionLabel index="03" label="Selected Work" tone="dark" />
           <h2
             id="work-heading"
-            className="font-display text-[32px] font-bold leading-tight tracking-[-0.01em] text-white sm:text-[36px]"
+            className="mt-4 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-tight tracking-[-0.03em] text-white"
           >
             {caseStudies.heading}
           </h2>
         </Reveal>
-        <div className="mt-10 flex flex-col gap-5">
+        <div className="mt-10 divide-y divide-white/10">
           {caseStudies.items.map((study, index) => (
-            <Reveal key={`${study.label}-${index}`} delay={index * 0.08}>
-              <motion.article
-                tabIndex={-1}
-                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="rounded-xl border border-white/15 bg-white/5 p-7 transition-colors hover:border-white/35 sm:p-8"
-              >
-                <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-white/70">
-                      {study.label}
-                    </p>
-                    <h3 className="mt-3 font-display text-[22px] font-bold leading-snug text-white">
-                      {study.title}
-                    </h3>
-                    <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-white/75">
-                      {study.description}
-                    </p>
-                  </div>
-                  <Metric value={study.metric} />
+            <Reveal
+              key={`${study.label}-${index}`}
+              delay={index * 0.08}
+              className="py-10 first:pt-0 last:pb-0"
+            >
+              <article className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div
+                  className={cn(
+                    "mx-auto w-full max-w-[560px] lg:col-span-5 lg:mx-0 lg:max-w-none",
+                    index % 2 === 1 && "lg:order-2",
+                  )}
+                >
+                  <CaseVisual
+                    variant={
+                      (["social", "seo", "email"] as const)[index % 3]
+                    }
+                  />
                 </div>
-              </motion.article>
+                <div
+                  className={cn(
+                    "lg:col-span-7",
+                    index % 2 === 1 && "lg:order-1",
+                  )}
+                >
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="font-display text-sm font-bold text-yellow"
+                    >
+                      {`0${index + 1}`}
+                    </span>
+                    <Badge
+                      variant="teal"
+                      className="h-auto rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]"
+                    >
+                      {study.label}
+                    </Badge>
+                  </div>
+                  <h3 className="mt-5 font-display text-[clamp(1.375rem,2.5vw,1.75rem)] font-bold leading-snug text-white">
+                    {study.title}
+                  </h3>
+                  <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-white/75">
+                    {study.description}
+                  </p>
+                  <div className="mt-6">
+                    <Metric value={study.metric} />
+                  </div>
+                </div>
+              </article>
             </Reveal>
           ))}
         </div>
