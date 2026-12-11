@@ -15,15 +15,10 @@
   --color-teal-soft: #e6f6f8;
   --color-navy: #101828;
   --color-navy-deep: #0a0f1a;
-  --color-blue: #1e46d8;
-  --color-blue-strong: #1739b3;
-  --color-orange: #f97316;
-  --color-orange-deep: #c2410c;
   --color-canvas: #f8f9fa;
   --color-card: #ffffff;
   --color-muted: #667085;
   --color-line: #e5e7eb;
-  --color-tint: #e8edfc;
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
