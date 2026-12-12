@@ -104,7 +104,7 @@ export type SiteContent = {
 export const siteContent = {
   name: "Siam Mia",
   seo: {
-    title: "Siam Mia – Digital Marketer",
+    title: "Siam Mia – Digital Marketing Executive",
     description:
       "Meta and Google Ads, tracking setup and content strategy for brands that want results they can track.",
   },
@@ -118,24 +118,24 @@ export const siteContent = {
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    eyebrow: "DIGITAL MARKETER",
+    eyebrow: "Digital Marketing Executive",
     heading: "I turn attention into measurable growth.",
     highlight: "measurable growth",
     subtext:
-      "Meta and Google Ads, tracking setup and content strategy for brands that want results they can track. [One line about who you help and where you're based.]",
+      "I help small businesses, startups, and growing brands in Bangladesh reach the right audience through data-driven digital marketing, paid advertising, and performance tracking.",
     primaryCta: { label: "View My Work", href: "#work" },
     secondaryCta: { label: "Let's Talk", href: "#contact" },
   },
   about: {
     heading: "A Little About Me",
     paragraphs: [
-      "I'm Siam Mia, a digital marketer focused on paid media and tracking. I run Meta and Google Ads campaigns and set up the measurement — GA4, Google Tag Manager, Meta Pixel and conversion tracking — so performance is clear.",
+      "I'm Siam Mia, a digital marketing executive focused on paid media and tracking. I run Meta and Google Ads campaigns and set up the measurement — GA4, Google Tag Manager, Meta Pixel and conversion tracking — so performance is clear.",
       "My work covers campaign setup and optimization, social media marketing, content strategy, and marketing research and planning, supported by browser-side and server-side tracking.",
     ],
     facts: [
-      "Based in [City]",
-      "[X] years of experience",
-      "[X]+ campaigns managed",
+      "Narsingdi,Dhaka,Bangladesh",
+      "1+ years of experience",
+      "5+ campaigns managed",
     ],
     photo: {
       src: "/profile-photo.jpg",
@@ -206,12 +206,12 @@ export const siteContent = {
       {
         qualification: "Higher Secondary Certificate (HSC)",
         institution: "Govt Shahid Asad College, Narsingdi",
-        period: "[Year]",
+        period: "2020",
       },
       {
         qualification: "Secondary School Certificate (SSC)",
-        institution: "Satir Para K.K. Institutions School & College",
-        period: "[Year]",
+        institution: "SatirPara K.K. Institutions School & College",
+        period: "2018",
       },
     ],
   },
@@ -256,7 +256,7 @@ export const siteContent = {
   },
   contact: {
     heading: "Let's Grow Something Together.",
-    text: "Tell me about your brand and I'll reply within [X] days.",
+    text: "Tell me about your brand and I'll reply within 2 days.",
     links: [
       {
         label: "Email",
@@ -265,7 +265,7 @@ export const siteContent = {
       },
       {
         label: "LinkedIn",
-        href: "https://www.linkedin.com/in/[YOUR-PROFILE]",
+        href: "https://www.linkedin.com/in/siam-mia/",
         external: true,
         variant: "link",
       },
