@@ -12,6 +12,25 @@ async function Copyright() {
   );
 }
 
+async function DeveloperCredit() {
+  "use cache";
+
+  return (
+    <div className="border-t border-white/10">
+      <div className="container-page flex flex-col items-center gap-1 py-5 text-center">
+        <p className="text-[13px] text-white/50">
+          Copyright © {new Date().getFullYear()} Mredul Saha - All right
+          reserved
+        </p>
+        <p className="text-[13px] text-white/50">
+          Developed with <span aria-hidden="true">❤️</span> using Next.js and
+          Tailwind CSS
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-navy-deep text-white">
@@ -58,6 +77,7 @@ export default function Footer() {
           ))}
         </div>
       </div>
+      <DeveloperCredit />
     </footer>
   );
 }
