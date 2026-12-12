@@ -76,7 +76,7 @@ export default function About() {
             {about.facts.map((fact, index) => (
               <li
                 key={fact}
-                className={`border-t-2 pt-3 text-[15px] font-medium leading-snug text-navy ${factRuleClasses[index % factRuleClasses.length]}`}
+                className={`border-t-2 pt-3 text-[14px] font-bold leading-snug text-navy ${factRuleClasses[index % factRuleClasses.length]}`}
               >
                 {fact}
               </li>
